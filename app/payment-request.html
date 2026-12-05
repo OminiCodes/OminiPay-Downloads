@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#3B2A20">
+  <title>OminiPay · Payment Request</title>
+  <style>
+    :root { color-scheme: dark; --walnut:#3B2A20; --ivory:#F4F1EC; --muted:#B9B2A8; --surface:#11100F; --raised:#22201D; --border:#35322E; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; display:grid; place-items:center; padding:24px; background:#070706; color:var(--ivory); font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    main { width:min(100%,460px); padding:28px; border:1px solid #6B463255; border-radius:28px; background:linear-gradient(145deg,#151311,#0e0d0c); box-shadow:0 18px 60px #0008; }
+    .brand { display:flex; align-items:center; gap:12px; margin-bottom:20px; }
+    .mark { width:42px;height:42px;border-radius:13px;background:var(--walnut);display:grid;place-items:center;font-weight:900;letter-spacing:-1px;color:var(--ivory); }
+    .brand-name { font-size:20px;font-weight:800;letter-spacing:-.5px; }
+    .sub { color:var(--muted);font-size:13px; }
+    .amount { margin:22px 0 5px; font-size:clamp(30px,8vw,42px);font-weight:850;letter-spacing:-1px;overflow-wrap:anywhere; }
+    .requester { font-size:18px;font-weight:750;margin-top:12px; }
+    .tag { color:#D8B894;font-weight:700; margin-top:4px; }
+    .note { margin-top:18px;padding:14px;background:var(--raised);border:1px solid var(--border);border-radius:15px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere; }
+    .expiry { margin-top:16px;color:var(--muted);font-size:12px; }
+    button,a.action { width:100%;margin-top:12px;border:1px solid #6B463255;border-radius:14px;padding:14px 16px;background:var(--walnut);color:var(--ivory);font:inherit;font-weight:750;text-align:center;text-decoration:none;display:block;cursor:pointer; }
+    button.secondary,a.secondary { background:var(--raised);border-color:var(--border); }
+    .notice { margin-top:18px;color:var(--muted);font-size:12px;line-height:1.5; }
+    #status { color:var(--muted);line-height:1.5; }
+    .hidden { display:none; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand"><div class="mark">O</div><div><div class="brand-name">OminiPay</div><div class="sub">Payment request</div></div></div>
+    <section id="loading"><p id="status">Checking this payment request…</p></section>
+    <section id="details" class="hidden">
+      <div class="sub">Requested amount</div>
+      <div id="amount" class="amount"></div>
+      <div id="name" class="requester"></div>
+      <div id="tag" class="tag"></div>
+      <div id="note" class="note hidden"></div>
+      <div id="expiry" class="expiry"></div>
+      <a id="openApp" class="action">Open OminiPay to pay</a>
+      <button id="copyTag" class="secondary">Copy OminiPay Tag</button>
+      <button id="share" class="secondary">Share request</button>
+      <a class="action secondary" href="https://ominicodes.github.io/OminiPay-Downloads/" target="_blank" rel="noopener">Get OminiPay</a>
+      <div class="notice">This is a payment request, not a payment confirmation. Opening this link does not move funds. If OminiPay is installed, open it and review the recipient, currency and amount before confirming a transfer. Otherwise, use the displayed Tag in OminiPay and verify the payment in your own account.</div>
+    </section>
+    <section id="error" class="hidden"><p id="errorText"></p></section>
+  </main>
+  <script>
+    const supabaseUrl = 'https://mkhzilsggclxrqmtlasd.supabase.co';
+    const publishableKey = 'sb_publishable_iowO_m6Lel_Mvs-pxDh3WQ_8hwBYJ-0';
+    const token = new URLSearchParams(location.search).get('token') || '';
+    const loading = document.getElementById('loading');
+    const details = document.getElementById('details');
+    const errorBox = document.getElementById('error');
+    const errorText = document.getElementById('errorText');
+    let requestDetails = null;
+
+    function fail(message) {
+      loading.classList.add('hidden');
+      details.classList.add('hidden');
+      errorBox.classList.remove('hidden');
+      errorText.textContent = message;
+    }
+    function safeExpiry(value) {
+      const d = new Date(value);
+      if (Number.isNaN(d.getTime())) return 'Expiry time unavailable';
+      return 'Expires ' + d.toLocaleString();
+    }
+    async function loadRequest() {
+      if (!/^[A-Za-z0-9_-]{40,50}$/.test(token)) {
+        fail('This payment-request link is invalid.');
+        return;
+      }
+      try {
+        const endpoint = supabaseUrl + '/functions/v1/qr-payment-intents?action=resolve&token=' + encodeURIComponent(token);
+        const response = await fetch(endpoint, { headers: { apikey: publishableKey }, cache: 'no-store' });
+        if (!response.ok) {
+          fail(response.status === 410 ? 'This payment request has expired or was cancelled.' : 'We could not verify this payment request.');
+          return;
+        }
+        const result = await response.json();
+        const intent = result && result.intent;
+        if (!intent || intent.status !== 'resolved' || !intent.amountMinor || !intent.currencyCode || !intent.recipientReference) {
+          fail('The request details could not be verified.');
+          return;
+        }
+        const payload = intent.payload || {};
+        const amount = Number(intent.amountMinor) / 100;
+        const tag = String(intent.recipientReference).replace(/^@/, '');
+        const name = String(payload.merchantName || 'OminiPay user');
+        const noteText = String(payload.description || '').trim();
+        requestDetails = { amount, currency: intent.currencyCode, tag, name, note: noteText, link: location.href };
+        document.getElementById('amount').textContent = new Intl.NumberFormat(undefined, { style: 'currency', currency: intent.currencyCode, minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(amount);
+        document.getElementById('name').textContent = name;
+        document.getElementById('tag').textContent = '@' + tag;
+        const note = document.getElementById('note');
+        if (noteText) { note.textContent = noteText; note.classList.remove('hidden'); }
+        document.getElementById('expiry').textContent = safeExpiry(intent.expiresAt);
+        const appUri = 'com.ominipay.ominipay://payment-request?token=' + encodeURIComponent(token);
+        document.getElementById('openApp').href = appUri;
+        loading.classList.add('hidden');
+        details.classList.remove('hidden');
+      } catch (_) {
+        fail('A network error prevented verification. Please try again.');
+      }
+    }
+    document.getElementById('copyTag').addEventListener('click', async () => {
+      if (!requestDetails) return;
+      try { await navigator.clipboard.writeText('@' + requestDetails.tag); document.getElementById('copyTag').textContent = 'Tag copied'; }
+      catch (_) { document.getElementById('copyTag').textContent = '@' + requestDetails.tag; }
+    });
+    document.getElementById('share').addEventListener('click', async () => {
+      if (!requestDetails) return;
+      const text = 'Payment request from ' + requestDetails.name + '\n@' + requestDetails.tag + '\nAmount: ' + requestDetails.currency + ' ' + requestDetails.amount.toFixed(2) + (requestDetails.note ? '\nNote: ' + requestDetails.note : '') + '\n' + requestDetails.link;
+      if (navigator.share) { try { await navigator.share({ title:'OminiPay payment request', text, url:requestDetails.link }); return; } catch (_) {} }
+      try { await navigator.clipboard.writeText(text); document.getElementById('share').textContent = 'Request details copied'; } catch (_) {}
+    });
+    loadRequest();
+  </script>
+</body>
+</html>
