@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101216">
+<meta name="description" content="Download the official Melvalint Android tester application.">
+<title>Melvalint — Android download</title>
+<style>
+:root{color-scheme:dark;--bg:#101216;--surface:#191D23;--line:#363D46;--violet:#9B72FF;--cyan:#00DDF5;--text:#F1F3F5;--muted:#A8AFB8}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -18%,#28213A 0,transparent 48%),linear-gradient(180deg,#171A20 0%,var(--bg) 72%);color:var(--text);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{width:min(920px,calc(100% - 36px));margin:auto}
+header{padding:25px 0;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
+.brand{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:850;letter-spacing:.2px}
+.mark{width:48px;height:48px;display:block}
+.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.8px;text-transform:uppercase;font-weight:650}
+.header-link,.links a{color:#BFA8FF;text-decoration:none;font-size:13px;font-weight:700}
+main{padding:65px 0 75px;text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:#D8C8FF;border:1px solid #51436D;background:#211B2D;padding:7px 13px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px #00DDF5}
+h1{font-size:clamp(43px,8vw,70px);line-height:1.04;letter-spacing:-2.5px;margin:25px 0 17px;font-weight:850}
+h1 span{color:#B99AFF}
+.intro{max-width:630px;margin:0 auto;color:var(--muted);font-size:18px}
+.download{display:inline-flex;align-items:center;justify-content:center;gap:12px;margin:32px auto 13px;padding:17px 29px;border-radius:13px;background:linear-gradient(110deg,#7650D8,#9B72FF);color:#100B1B;text-decoration:none;font-weight:900;font-size:16px;box-shadow:0 12px 34px #9B72FF25;transition:transform .16s,filter .16s}
+.download:hover{transform:translateY(-2px);filter:brightness(1.07)}
+.download svg{width:21px;height:21px}
+.download.disabled{opacity:.55;cursor:not-allowed;pointer-events:none;filter:saturate(.35)}
+.sub{color:var(--muted);font-size:13px}
+.panel{margin:45px auto 0;max-width:700px;text-align:left;background:linear-gradient(145deg,#1C2027,#171A20);border:1px solid var(--line);border-radius:20px;padding:26px}
+.panel h2{font-size:18px;margin:0 0 16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.stat{padding:15px;background:#101216;border:1px solid #363D46;border-radius:12px}
+.stat span{display:block;color:var(--muted);font-size:12px}
+.stat strong{display:block;margin-top:5px;font-size:16px;color:#D8C8FF;overflow-wrap:anywhere}
+.notice{max-width:700px;margin:21px auto 0;padding:15px 18px;border-left:3px solid var(--cyan);background:#202631;color:#D4D9E0;text-align:left;border-radius:0 10px 10px 0;font-size:13px}
+.links{margin-top:26px;display:flex;justify-content:center;gap:22px;flex-wrap:wrap}
+footer{border-top:1px solid #ffffff12;padding:24px 0 35px;color:#87919D;text-align:center;font-size:12px}
+@media(max-width:600px){main{padding:43px 0 55px}h1{letter-spacing:-1.5px}.stats{grid-template-columns:1fr}.panel{padding:19px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 512 512" role="img" aria-label="Melvalint M">
+      <rect x="16" y="16" width="480" height="480" rx="104" fill="#100B1B" stroke="#00DDF5" stroke-width="5"/>
+      <path d="M58 386 C58 263 58 138 116 122 C174 106 200 288 245 337 C255 347 265 352 276 352 C325 352 352 122 410 122 C453 122 454 261 454 386" fill="none" stroke="#9B72FF" stroke-width="43" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M148 169 C184 223 210 310 245 337 C255 347 265 352 276 352 C312 352 338 258 369 171" fill="none" stroke="#00DDF5" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div>Melvalint<small>CONNECTED FINANCE</small></div>
+  </div>
+  <a class="header-link" href="https://ominicodes.github.io/OminiPay-Downloads/testers/">Tester portal ↗</a>
+</header>
+<main>
+  <div class="eyebrow"><span class="dot"></span> Official Android tester release</div>
+  <h1>Your money.<br><span>More connected.</span></h1>
+  <p class="intro">Get the official Melvalint Android tester application. The download activates only after a signed tester build has been published and verified.</p>
+  <a class="download disabled" id="downloadButton" href="#" aria-disabled="true" tabindex="-1">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+    Melvalint APK is being prepared
+  </a>
+  <div class="sub" id="releaseStatus" role="status" aria-live="polite">The new signed tester release has not been published yet. This page will activate automatically when it is available.</div>
+  <section class="panel" aria-labelledby="details">
+    <h2 id="details">Release information</h2>
+    <div class="stats">
+      <div class="stat"><span>Application</span><strong>Melvalint for Android</strong></div>
+      <div class="stat"><span>Package</span><strong>com.ominitechnologies.melvalint</strong></div>
+      <div class="stat"><span>Release channel</span><strong id="releaseChannel">Tester · awaiting signed build</strong></div>
+    </div>
+  </section>
+  <div class="notice"><strong>Tester release notice:</strong> This application is for testing and feedback. It does not mean external funding or payout rails are production-ready. Do not deposit real money or share your password, transaction PIN, recovery details or verification codes.</div>
+  <nav class="links" aria-label="More Melvalint links">
+    <a href="https://github.com/OminiCodes/OminiPay-Downloads/releases">Tester release history ↗</a>
+    <a href="https://ominicodes.github.io/OminiPay-Downloads/testers/">Apply or send feedback ↗</a>
+    <a href="https://github.com/Omini-Technologies/OminiPay/tree/Melvalint">Melvalint project ↗</a>
+  </nav>
+</main>
+<footer>© 2026 Melvalint · Official tester downloads</footer>
+</div>
+<script>
+(() => {
+  const releaseApi = "https://api.github.com/repos/OminiCodes/OminiPay-Downloads/releases/tags/melvalint-latest";
+  const button = document.getElementById("downloadButton");
+  const status = document.getElementById("releaseStatus");
+  const channel = document.getElementById("releaseChannel");
+
+  fetch(releaseApi, {headers: {Accept: "application/vnd.github+json"}})
+    .then(response => {
+      if (!response.ok) throw new Error("No published Melvalint release yet.");
+      return response.json();
+    })
+    .then(release => {
+      const apk = (release.assets || []).find(asset => asset.name === "Melvalint.apk" && asset.state === "uploaded");
+      if (!apk || !apk.browser_download_url) throw new Error("The release is being prepared.");
+      button.href = apk.browser_download_url;
+      button.target = "_blank";
+      button.rel = "noopener";
+      button.removeAttribute("aria-disabled");
+      button.removeAttribute("tabindex");
+      button.classList.remove("disabled");
+      button.textContent = "Download Melvalint APK";
+      channel.textContent = release.name || "Melvalint tester release";
+      const date = release.published_at ? new Date(release.published_at).toLocaleDateString() : "";
+      status.textContent = date ? "Signed tester APK available · Published " + date : "Signed tester APK is available.";
+    })
+    .catch(() => {
+      status.textContent = "The new signed Melvalint APK will appear here after the approved Codemagic release build is published.";
+    });
+})();
+</script>
+</body>
+</html>
