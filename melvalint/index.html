@@ -58,7 +58,7 @@ footer{border-top:1px solid #ffffff12;padding:24px 0 35px;color:#87919D;text-ali
   <p class="intro">Get the official Melvalint Android tester application. The download activates only after a signed tester build has been published and verified.</p>
   <a class="download disabled" id="downloadButton" href="#" aria-disabled="true" tabindex="-1">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
-    Melvalint APK is being prepared
+    <span id="downloadLabel">Melvalint APK is being prepared</span>
   </a>
   <div class="sub" id="releaseStatus" role="status" aria-live="polite">The new signed tester release has not been published yet. This page will activate automatically when it is available.</div>
   <section class="panel" aria-labelledby="details">
@@ -99,7 +99,7 @@ footer{border-top:1px solid #ffffff12;padding:24px 0 35px;color:#87919D;text-ali
       button.removeAttribute("aria-disabled");
       button.removeAttribute("tabindex");
       button.classList.remove("disabled");
-      button.textContent = "Download Melvalint APK";
+      document.getElementById("downloadLabel").textContent = "Download Melvalint APK";
       channel.textContent = release.name || "Melvalint tester release";
       const date = release.published_at ? new Date(release.published_at).toLocaleDateString() : "";
       status.textContent = date ? "Signed tester APK available · Published " + date : "Signed tester APK is available.";
