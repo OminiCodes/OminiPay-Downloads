@@ -10,6 +10,10 @@ This public repository hosts signed Android APK releases for OminiPay testers.
 
 Only install APKs published through this repository. OminiPay's in-app update checker also verifies that update links use this repository's expected release path.
 
+## Melvalint tester channel
+
+The Melvalint app uses its own download page at https://ominicodes.github.io/OminiPay-Downloads/melvalint/. The page checks the `melvalint-latest` prerelease and activates the APK download only after a signed `Melvalint.apk` asset has been uploaded. The Codemagic signed tester-release workflow publishes to that fixed release tag; the existing OminiPay release channel remains separate.
+
 ## Notes
 
 - These builds are for testing and feedback, not a guarantee of production readiness.
